@@ -11,7 +11,7 @@ import {
 
 // --- AUDIO SYNTHESIZER (Web Audio API) ---
 // Procedurally generates sounds so we don't need external files
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
 
 const playTone = (freq, type, duration, vol = 0.1) => {
   if (audioCtx.state === 'suspended') audioCtx.resume();

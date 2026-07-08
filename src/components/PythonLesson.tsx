@@ -9,7 +9,7 @@ import {
 
 // --- AUDIO SYSTEM (Web Audio API Synthesizer) ---
 // Self-contained sound engine for AAA feedback
-const createAudioContext = () => new (window.AudioContext || window.webkitAudioContext)();
+const createAudioContext = () => new (window.AudioContext || (window as any).webkitAudioContext)();
 let audioCtx = null;
 
 const playSound = (type) => {
