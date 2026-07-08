@@ -735,7 +735,7 @@ export default function PythonLesson({ isActive = true }: { isActive?: boolean }
   }, []);
 
   return (
-    <div className="fixed inset-0 w-screen h-screen overflow-hidden text-slate-50 selection:bg-cyan-500/30 font-sans touch-none select-none">
+    <div className="relative w-full h-full overflow-hidden text-slate-50 selection:bg-cyan-500/30 font-sans touch-none select-none">
       
       {/* Animated Background */}
       <motion.div 

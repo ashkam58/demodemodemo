@@ -53,7 +53,7 @@ const sounds = {
 const Particles = ({ active, x, y, color = '#FFD700' }) => {
   if (!active) return null;
   return (
-    <div className="pointer-events-none fixed inset-0 z-50">
+    <div className="pointer-events-none absolute inset-0 z-50">
       {[...Array(20)].map((_, i) => (
         <motion.div
           key={i}
@@ -82,7 +82,7 @@ const Byte = ({ text, mood = "neutral", show = true, subtext = "" }) => {
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 50, opacity: 0 }}
-          className="fixed bottom-8 right-8 z-40 flex flex-col items-end gap-2 opacity-50 scale-[0.6] origin-bottom-right transition-all duration-300 hover:opacity-100 hover:scale-75"
+          className="absolute bottom-8 right-8 z-40 flex flex-col items-end gap-2 opacity-50 scale-[0.6] origin-bottom-right transition-all duration-300 hover:opacity-100 hover:scale-75"
         >
           <motion.div 
             animate={{ y: [0, -10, 0] }}
@@ -1032,7 +1032,7 @@ export default function CodingLesson({ isActive = true }: { isActive?: boolean }
   }, []);
 
   return (
-    <div className="w-screen h-screen overflow-hidden bg-black font-sans selection:bg-blue-500/30">
+    <div className="relative w-full h-full overflow-hidden bg-black font-sans selection:bg-blue-500/30">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentScene}
@@ -1048,7 +1048,7 @@ export default function CodingLesson({ isActive = true }: { isActive?: boolean }
 
       {/* Global Progress Indicator */}
       {currentScene > 0 && currentScene < 5 && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex gap-2">
+        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 flex gap-2">
           {[1, 2, 3, 4].map((step) => (
             <div 
               key={step} 
